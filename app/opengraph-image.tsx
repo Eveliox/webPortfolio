@@ -17,36 +17,25 @@ export default async function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 88px",
-          background: "linear-gradient(180deg, #050508 0%, #14060f 60%, #30091a 100%)",
+          background: "#000000",
           color: "#edecf4",
           fontFamily: "sans-serif",
           position: "relative",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            right: 90,
-            top: 95,
-            width: 440,
-            height: 440,
-            borderRadius: 440,
-            background: "linear-gradient(180deg, #ff5560 0%, #ff2a45 55%, #c1002b 100%)",
-            display: "flex",
-          }}
-        />
+        {[[70, 9, "#ee3b28"], [82, 24, "#fdb813"], [90, 12, "#35b558"], [76, 40, "#2f80ed"], [93, 52, "#ee3b28"], [84, 78, "#35b558"], [94, 86, "#fdb813"], [58, 16, "#2f80ed"]].map(([x, y, c]) => (
+          <div key={`${x}`} style={{ position: "absolute", left: Number(x) * 12, top: Number(y) * 6.3, width: 30, height: 30, background: String(c), display: "flex" }} />
+        ))}
 
         <div
           style={{
             display: "flex",
             fontSize: 20,
-            letterSpacing: "0.3em",
-            textTransform: "uppercase",
-            color: "#2ee6ff",
-            fontFamily: "monospace",
+            letterSpacing: "0",
+            color: "#a8a8a8",
           }}
         >
-          Neo-Miami / {personal.location}
+          {personal.location}
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
@@ -57,13 +46,12 @@ export default async function OpenGraphImage() {
               fontWeight: 800,
               lineHeight: 1,
               letterSpacing: "-0.02em",
-              textTransform: "uppercase",
               color: "#ffffff",
             }}
           >
             {personal.name}
           </div>
-          <div style={{ display: "flex", fontSize: 30, lineHeight: 1.4, maxWidth: 860 }}>
+          <div style={{ display: "flex", fontSize: 28, lineHeight: 1.4, maxWidth: 860 }}>
             {hero.tagline}
           </div>
           <div
@@ -71,7 +59,6 @@ export default async function OpenGraphImage() {
               display: "flex",
               fontSize: 21,
               color: "#ffffff",
-              fontFamily: "monospace",
               letterSpacing: "0.05em",
             }}
           >

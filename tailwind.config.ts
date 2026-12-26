@@ -7,19 +7,9 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      colors: {
-        night: "#050508",
-        panel: "#0d0d16",
-        line: "#25253a",
-        neon: "#ff2a45",
-        cyan: "#2ee6ff",
-        dim: "#8f8ea6",
-      },
       fontFamily: {
-        serif: ["var(--font-dela)", "sans-serif"],
-        display: ["var(--font-dela)", "sans-serif"],
-        sans: ["var(--font-chakra)", "system-ui", "sans-serif"],
-        mono: ["var(--font-jetbrains)", "ui-monospace", "monospace"],
+        display: ["var(--font-grotesk)", "system-ui", "sans-serif"],
+        sans: ["var(--font-grotesk)", "system-ui", "sans-serif"],
       },
     },
   },

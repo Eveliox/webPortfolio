@@ -1,11 +1,5 @@
-import { Boot } from "@/components/journey/Boot";
-import { Hud } from "@/components/journey/Hud";
-import { Hero } from "@/components/journey/Hero";
-import { Identity } from "@/components/journey/Identity";
-import { Missions } from "@/components/journey/Missions";
-import { Works } from "@/components/journey/Works";
-import { Arsenal } from "@/components/journey/Arsenal";
-import { Connect } from "@/components/journey/Connect";
+import { Hud } from "@/components/world/Hud";
+import { Tour } from "@/components/world/Tour";
 import { personal, hero } from "@/lib/data";
 
 const jsonLd = {
@@ -29,7 +23,7 @@ const jsonLd = {
   },
 };
 
-// One night in Neo-Miami: the page opens at sundown and ends at first light.
+// One long walk through a voxel data centre. The world is decoration; the page is plain HTML.
 export default function Home() {
   return (
     <>
@@ -37,15 +31,9 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Boot />
       <Hud />
       <main id="main">
-        <Hero />
-        <Identity />
-        <Missions />
-        <Works />
-        <Arsenal />
-        <Connect />
+        <Tour />
       </main>
     </>
   );

@@ -9,19 +9,10 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main id="main" className="lost">
-      <p className="chapter-head">
-        <b>Signal lost</b>
-        <i aria-hidden="true" />
-        <strong lang="ja">迷子</strong>
-      </p>
-      <h1>
-        <span className="glitch" data-text="404">
-          404
-        </span>
-      </h1>
-      <p>This station isn’t on the line. The page you’re looking for doesn’t exist.</p>
-      <Link href="/" className="btn btn-primary">
-        Return to the city →
+      <h1>404</h1>
+      <p>Nothing is racked in this slot. The page may have moved.</p>
+      <Link href="/" className="block-link">
+        Back to the tour
       </Link>
     </main>
   );

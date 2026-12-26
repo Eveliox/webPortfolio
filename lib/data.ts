@@ -10,17 +10,25 @@ export const personal = {
   email: `${emailParts.user}@${emailParts.domain}`,
   github: "https://github.com/Eveliox",
   linkedin: "https://linkedin.com/in/eveliogonzalez",
-  resume: "/Evelio_Gonzalez_Resume_SWE.pdf",
+  resume: "/Evelio_Gonzalez_Resume.pdf",
 };
 
 export const hero = {
-  tagline:
-    "Full-stack engineer working across production applications, geospatial pipelines, and grounded AI. FIU CS graduate, now pursuing an M.S. at Florida State.",
-  status: "Currently seeking Summer 2027 software engineering internships.",
+  tagline: "I build full-stack products, and I secure the systems they run on.",
+  status: "Looking for Summer 2027 internships in security and software engineering.",
 };
 
-export const about =
-  "I graduated Cum Laude with a B.A. in Computer Science from FIU in August 2026 and I'm now pursuing an M.S. in Information Technology at Florida State. My focus is full-stack development, backend systems, and data pipelines. This summer I interned at Caley Insurance, where I owned six internal applications end to end on React, Node.js, Supabase, and AWS EC2. Before that I built observability and ML forecasting models on Databricks for Miami-Dade County's IT department. On my own time I've been building a PubMed RAG system with grounded citations, a geospatial ETL pipeline for transmission planning, and a safety-first options trading system. I care a lot about writing code that's actually maintainable, and two years as an IT & AV technician at FIU keep me sharp on the systems side.";
+export const intro = {
+  line: "I like knowing how the whole thing works, from the button on the page to the rack behind it.",
+  points: [
+    "Studying cybersecurity in FSU’s IT master’s program, with a 4.0",
+    "Computer science degree from FIU, Cum Laude",
+    "Two years fixing real classrooms, networks and laptops",
+    "Fluent in English and Spanish",
+  ],
+};
+
+export const about = intro.line;
 
 export type Education = {
   school: string;
@@ -33,13 +41,13 @@ export type Education = {
 export const education: Education[] = [
   {
     school: "Florida State University",
-    degree: "M.S. in Information Technology",
-    graduation: "Expected August 2027",
+    degree: "M.S. in Information Technology, cybersecurity concentration. GPA 4.0",
+    graduation: "Expected December 2027",
     location: "Tallahassee, FL",
   },
   {
     school: "Florida International University",
-    degree: "B.A. in Computer Science · Cum Laude",
+    degree: "B.A. in Computer Science, Cum Laude. GPA 3.5",
     graduation: "August 2026",
     location: "Miami, FL",
     coursework: [
@@ -56,20 +64,34 @@ export type Experience = {
   company: string;
   period: string;
   location: string;
+  /** The one thing to remember. */
+  line: string;
   bullets: string[];
 };
 
 export const experience: Experience[] = [
   {
-    role: "Full-Stack Engineering Intern",
-    company: "Caley Insurance",
-    period: "Jun 2026 — Aug 2026",
-    location: "Miami, FL",
+    role: "Founding Engineer",
+    company: "Roofed",
+    period: "",
+    location: "",
+    line: "Designed a platform that runs a roofing company from first lead to final payment.",
     bullets: [
-      "Owned six internal applications end to end for 50+ employees across five offices: scoped requirements with agents and office managers, built in React/Vite/Node on Supabase and AWS EC2, reviewed pull requests, and shipped multiple production releases per month.",
-      "Replaced manual policyholder outreach with an SMS platform that pushes hundreds of messages per campaign. Spreadsheet import, reusable templates, two-way threading, and automatic opt-out tracking keep agents compliant without hand-scrubbing lists.",
-      "Cut 20+ hours of monthly administrative work by automating state-license compliance tracking and employee onboarding/offboarding.",
-      "Turned static marketing pages into a lead channel with quote-intake forms and automated follow-up that routes prospects into the sales pipeline.",
+      "Satellite measurements turn into estimates and proposals",
+      "Customers sign and pay online through Stripe Connect",
+      "AI-assisted messages go out in English and Spanish",
+    ],
+  },
+  {
+    role: "Full-Stack Engineer (Contract)",
+    company: "Caley Insurance",
+    period: "Jun 2026 — Nov 2026",
+    location: "Miami, FL",
+    line: "Owned six internal apps for five offices, and hardened the company’s public site.",
+    bullets: [
+      "20+ hours of admin work saved every month",
+      "New hires get access on day one and lose it on their last",
+      "Locked down site storage, fixed an injection flaw and added recovery",
     ],
   },
   {
@@ -77,42 +99,43 @@ export const experience: Experience[] = [
     company: "Miami-Dade County CITD",
     period: "Jan 2026 — May 2026",
     location: "Miami, FL",
+    line: "Turned the county’s IT data into forecasts people could act on.",
     bullets: [
-      "Built observability models on Databricks with a five-person Agile team (sprint planning, code reviews, stand-ups), turning IT system and operational data into analytical insights for the county's Communications, Information and Technology Department.",
-      "Developed AI/ML prediction models in Python to forecast system behavior and surface trends, supporting data-driven decisions for county IT operations.",
-      "Cleaned, transformed, and analyzed large datasets with Python and SQL in Databricks notebooks, and presented findings and recommendations to county stakeholders and mentors.",
+      "Observability models on Databricks, with a team of five",
+      "Python models that predict how systems will behave",
+      "Findings presented to county stakeholders",
     ],
   },
   {
-    role: "Project Lead, Full Stack Engineer",
+    role: "Build Lead",
     company: "INIT Build",
     period: "Jan 2026 — May 2026",
     location: "Miami, FL",
-    bullets: [
-      "Led a team of 10 engineers through a 9-week product cycle. Set the sprint cadence, owned the delivery timeline, and shipped to production on the target date.",
-      "Established the team's code review bar and PR workflow, cutting merge conflicts across parallel workstreams and keeping the codebase reviewable as the team scaled.",
-      "Coordinated QA and the staging-to-production release, launching to 20+ campus users on the planned launch day.",
-    ],
+    line: "Led 10 developers from first sprint to launch in nine weeks.",
+    bullets: ["Shipped on the planned date", "20+ students used the campus pilot", "Ran planning, code review, QA and deployment"],
   },
   {
-    role: "IT & Audio Visual Technician",
+    role: "IT & Audiovisual Technician",
     company: "Florida International University",
     period: "Apr 2024 — May 2026",
     location: "Miami, FL",
+    line: "Kept FIU’s classrooms, computers and accounts running for two years.",
     bullets: [
-      "Supported IT and AV infrastructure across campus. First-line troubleshooting for faculty, staff, and students, with escalation to central IT for anything upstream of the endpoint.",
-      "Configured and maintained classroom AV: room control systems, remote-conferencing equipment, and AV-over-IP networks that keep hybrid classes running.",
-      "Administered Active Directory accounts and used SCCM to push hardware inventory, patches, and software packages across campus endpoints.",
+      "Solved Tier 1 and Tier 2 tickets for faculty, staff and students",
+      "Pushed software and security updates with Microsoft SCCM",
+      "Set up AV networks across lecture halls",
     ],
   },
 ];
 
-export type ProjectVisual = "relay" | "research" | "trading" | "campus" | "pipeline" | "property" | "studio";
+export type ProjectVisual = "relay" | "research" | "trading" | "campus" | "pipeline" | "property" | "studio" | "soc";
 
 export type Project = {
   name: string;
   visual: ProjectVisual;
   description: string;
+  /** Plain-language version for the tour and quick view. */
+  line: string;
   tech: string[];
   highlights: string[];
   github?: string;
@@ -127,6 +150,7 @@ export const projects: Project[] = [
   {
     name: "Relay",
     visual: "relay",
+    line: "Finds power line projects that rival utilities should be planning together. It read 700+ pages of PDFs and turned up 39 overlaps.",
     description:
       "A transmission planning coordination tool built at ShellHacks 2026 for Sperry Tech's \"Gridlock\" challenge. It maps planned grid projects across utilities and flags the ones that should be coordinated.",
     tech: [
@@ -150,6 +174,7 @@ export const projects: Project[] = [
   {
     name: "Biomedical Literature RAG System",
     visual: "research",
+    line: "Answers medical questions using only published papers, and shows you which paper each claim came from.",
     description:
       "A full-stack research assistant that searches PubMed and answers questions only from the retrieved papers, with numbered citations back to each source.",
     tech: [
@@ -171,6 +196,7 @@ export const projects: Project[] = [
   {
     name: "AlpacaAgents",
     visual: "trading",
+    line: "A paper-trading bot built around one question: when should it refuse to trade?",
     description:
       "A paper-only options swing-trading system built safety-first: a scanner, a pure rules engine, an executor, and a dashboard, with no live-trading path at all.",
     tech: ["Python", "SQLite", "Alpaca API", "Polygon API", "unittest"],
@@ -184,6 +210,7 @@ export const projects: Project[] = [
   {
     name: "PantherAI",
     visual: "campus",
+    line: "A chat assistant that answers FIU students’ questions about classes, deadlines and campus services.",
     description:
       "A campus-life copilot for FIU students. Answers coursework, deadline, and campus-service questions in natural language.",
     tech: [
@@ -204,6 +231,7 @@ export const projects: Project[] = [
   {
     name: "Real-Time Market Data ETL Pipeline",
     visual: "pipeline",
+    line: "Pulls in live market data around the clock and throws out bad rows before they reach the database.",
     description:
       "An always-on ETL pipeline that ingests live market data from public APIs and lands it in PostgreSQL for downstream analytics.",
     tech: ["Python", "PostgreSQL", "Apache Airflow", "Docker", "SQL"],
@@ -216,6 +244,7 @@ export const projects: Project[] = [
   {
     name: "Real Estate Market Analyzer",
     visual: "property",
+    line: "Gathers home listings from several sources and ranks the ones worth a closer look.",
     description:
       "A Python tool that pulls listings from multiple housing data sources, normalizes them into a comparable schema, and surfaces candidates worth deeper review.",
     tech: ["Python", "Pandas", "SQL"],
@@ -228,6 +257,7 @@ export const projects: Project[] = [
   {
     name: "Azul Web Development Studio",
     visual: "studio",
+    line: "My one-person web studio. I handle the calls, the design, the build and the launch.",
     description:
       "A web studio I founded and run solo. Covers brand identity, marketing site, and shipping client projects on Next.js and Vercel.",
     tech: ["Next.js", "React", "Tailwind CSS", "TypeScript", "Vercel"],
@@ -237,7 +267,21 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://azulwebdev.com/",
   },
+  {
+    name: "Autonomous SOC Lab",
+    visual: "soc",
+    line: "A Splunk lab that follows an attacker from the first failed login to stolen admin rights, then asks a human before it responds.",
+    description:
+      "A Splunk security lab that ingests simulated login and AWS CloudTrail-style events and correlates them by user, source IP, and country.",
+    tech: ["Splunk", "SPL", "HTTP Event Collector", "Risk-Based Alerting", "SOAR"],
+    highlights: [
+      "Traces an account takeover from failed foreign logins to an administrator privilege grant.",
+      "Uses risk-based alerting to turn 15 separate alerts into 2 prioritized incidents, then runs a simulated response with human approval and a full audit trail.",
+    ],
+  },
 ];
+
+export const topProjects: ProjectVisual[] = ["soc", "relay", "research"];
 
 export const skills = [
   {
@@ -275,12 +319,20 @@ export const skills = [
   },
 ];
 
+export const inProgress = [
+  "Splunk Core Certified Power User",
+  "Splunk Enterprise Certified Admin",
+  "Splunk Certified Cybersecurity Defense Analyst",
+  "Cisco CCNA",
+];
+
 export type Certification = {
   title: string;
   year: string;
 };
 
 export const certifications: Certification[] = [
+  { title: "AWS Certified Solutions Architect – Associate", year: "" },
   { title: "Microsoft Certified: Azure Fundamentals (AZ-900)", year: "2025" },
   { title: "Microsoft Certified: Azure Data Fundamentals", year: "2025" },
   { title: "Microsoft Certified: Power BI", year: "2025" },
@@ -298,3 +350,46 @@ export const nav = [
   { label: "Work", href: "#work" },
   { label: "Contact", href: "#contact" },
 ];
+
+export type Tool = { name: string; model?: string };
+
+const t = (names: string, models: Record<string, string> = {}): Tool[] =>
+  names.split(", ").map((name) => ({ name, model: models[name] }));
+
+// Follows the résumé. `model` names a landmark in lib/stops.ts.
+export const toolkit = [
+  {
+    id: "security",
+    title: "Security and monitoring",
+    groups: [
+      { name: "Monitoring and response", items: t("Splunk Enterprise Security, Splunk SOAR, Huntress, Microsoft Defender, KnowBe4", { "Splunk Enterprise Security": "splunk" }) },
+      { name: "Network and testing", items: t("Wireshark, Nmap, Fortinet, Burp Suite, Nessus, Ettercap, Pentbox", { Wireshark: "wireshark", Nmap: "nmap", Fortinet: "fortinet" }) },
+      { name: "Log pipelines", items: t("Cribl Stream, Splunk Universal Forwarder, Splunk Heavy Forwarder, Splunk MCP Server") },
+    ],
+  },
+  {
+    id: "cloud",
+    title: "Cloud and delivery",
+    groups: [
+      { name: "Cloud", items: t("AWS EC2, S3, CloudFront, Route 53, DigitalOcean, Entra ID, Azure AD Connect, Azure VPN", { "AWS EC2": "ec2" }) },
+      { name: "Shipping", items: t("Docker, GitHub Actions, Linux, Nginx, Git", { Docker: "docker", "GitHub Actions": "actions", Linux: "linux" }) },
+    ],
+  },
+  {
+    id: "code",
+    title: "Languages and data",
+    groups: [
+      { name: "Languages", items: t("Python, Java, TypeScript, JavaScript, SQL, C, C++, PowerShell", { Python: "python", Java: "java" }) },
+      { name: "Frontend", items: t("React, Next.js, Vite, Tailwind CSS", { React: "react" }) },
+      { name: "Backend and data", items: t("PostgreSQL, PostGIS, Supabase, Databricks, FastAPI, Flask, Node.js, REST APIs", { PostgreSQL: "postgres" }) },
+    ],
+  },
+  {
+    id: "hardware",
+    title: "Endpoints and hardware",
+    groups: [
+      { name: "IT administration", items: t("Intune and SCCM, Active Directory, Autopilot, Google Workspace, M365 Admin, Exchange Online, SharePoint, Datto RMM, Autotask, Nerdio, Salesforce", { "Intune and SCCM": "sccm" }) },
+      { name: "Hardware and fabrication", items: t("Raspberry Pi, Arduino, 3D printing, SolidWorks", { "Raspberry Pi": "pi", Arduino: "arduino", "3D printing": "printer" }) },
+    ],
+  },
+] as const;

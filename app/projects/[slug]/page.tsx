@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseStudies } from "@/lib/case-studies";
+import type { StopId } from "@/lib/stops";
 import { personal } from "@/lib/data";
+import { CaseScene } from "@/components/world/CaseScene";
 import { Experiment } from "@/components/Experiments";
+
+const stopFor: Record<string, StopId> = { relay: "relay", "biomedical-rag": "rag", "alpaca-agents": "alpaca" };
 
 export function generateStaticParams() {
   return caseStudies.map(({ slug }) => ({ slug }));
@@ -40,11 +44,13 @@ export default function CaseStudy({ params }: { params: { slug: string } }) {
   return (
     <>
       <header className="case-nav">
-        <Link href="/#works">← {personal.name} / 作品</Link>
+        <Link href={`/#${stopFor[study.slug]}`}>← {personal.name}</Link>
         <a href={personal.resume} target="_blank" rel="noopener noreferrer">
           Résumé ↗<span className="sr-only"> (opens in new tab)</span>
         </a>
       </header>
+
+      <CaseScene id={stopFor[study.slug]} />
 
       <main id="main" className="case-page">
         <p className="exhibit-label">
@@ -105,7 +111,7 @@ export default function CaseStudy({ params }: { params: { slug: string } }) {
 
         <footer className="site-foot plain">
           <p>© 2026 {personal.name}</p>
-          <Link href="/">Back to the night ↑</Link>
+          <Link href="/">Back to the tour</Link>
         </footer>
       </main>
     </>

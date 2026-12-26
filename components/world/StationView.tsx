@@ -28,7 +28,7 @@ export default function StationView({ id }: { id: StopId }) {
 
     const size = () => {
       const { clientWidth: w, clientHeight: h } = canvas;
-      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 1000 ? 3 : 2));
       renderer.setSize(w, h, false);
       const half = Math.max(19, (24 * h) / w), wide = (half * w) / h;
       camera.left = -wide; camera.right = wide; camera.top = half; camera.bottom = -half;

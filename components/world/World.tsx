@@ -41,7 +41,11 @@ export default function World() {
 
     const pins = Array.from(hot.current!.children) as HTMLElement[];
 
-    let w = 0, h = 0, sharp = 2, slow = 0;
+    // Phone screens pack 3 pixels per point and are held close, so they need more detail.
+    const phone = document.documentElement.clientWidth < 1000;
+    const least = Math.min(devicePixelRatio, phone ? 1.5 : 0.5);
+    let w = 0, h = 0, sharp = Math.min(devicePixelRatio, phone ? 3 : 2);
+    let gaps: number[] = [], before: { sharp: number; gap: number } | null = null, settled = false;
     let starts: number[] = [], ends: number[] = [], widths: number[] = [];
     const measure = () => {
       w = document.documentElement.clientWidth;
@@ -145,12 +149,20 @@ export default function World() {
       raf = requestAnimationFrame(frame);
       const gap = now - prev;
       const dt = Math.min(0.05, gap / 1000);
-      // Struggling devices get a softer picture instead of a slower one.
-      slow = clamp(slow + (gap > 26 && gap < 400 ? 1 : -0.5), 0, 60);
-      if (slow >= 45 && Math.min(devicePixelRatio, sharp) > 0.5) {
-        sharp = Math.max(0.5, Math.min(devicePixelRatio, sharp) * 0.75);
-        slow = 0;
-        measure();
+      // Struggling devices get a softer picture instead of a slower one. If softer
+      // isn't faster (Low Power Mode holds iPhones at 30fps), go back to sharp for good.
+      if (!settled && gap < 400 && gaps.push(gap) >= 60) {
+        const typical = gaps.sort((p, q) => p - q)[30];
+        gaps = [];
+        if (before && typical > before.gap * 0.88) {
+          sharp = before.sharp;
+          settled = true;
+          measure();
+        } else if (typical > 26 && sharp > least) {
+          before = { sharp, gap: typical };
+          sharp = Math.max(least, sharp * 0.75);
+          measure();
+        } else before = null;
       }
       prev = now;
       const calm = still.matches;
